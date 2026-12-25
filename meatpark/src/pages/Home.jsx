@@ -31,8 +31,7 @@ function Home() {
     <div className='container'>
       
       <div className='form-container'>
-      <h1>If you want a better place with a good food then you came to the beast place in town "MEATPARK"Here you can get varoius delicious food with good ambionous 
-        At center of kathmandu valley kuleshwor where you can get Drinks on MRp price.
+      <h1>Looking for good food in a great setting? MEATPARK serves a variety of delicious dishes in Kuleshwor, at the center of the Kathmandu Valley, with drinks at MRP.
       </h1>
         <h1>Welcome to Our Restaurant</h1>
         <p>Make a reservation below:</p>

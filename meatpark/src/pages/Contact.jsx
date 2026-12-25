@@ -31,7 +31,7 @@ function Contact() {
         </form>
       </div>
       <div className="map">
-        <img src='{Facebook}' alt='logo'></img><br></br>
+        <img src={Facebook} alt="Facebook" /><br></br>
   <a href="https://www.facebook.com/profile.php?id=61557226165011&sk=about" target="_blank" rel="noopener noreferrer">Visit our Facebook Profile</a>
 </div>
 

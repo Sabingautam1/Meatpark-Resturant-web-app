@@ -4,7 +4,7 @@ import Logo from '../Images/logo.png';
 import CartIcon from '../Images/basket.png'; // Assuming you have a cart icon image
 import './navbar.css'; // Import your CSS file
 
-function Navbar({ addToCart }) {
+function Navbar({ cartItems }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const toggleCart = () => {
@@ -21,11 +21,22 @@ function Navbar({ addToCart }) {
         <li><Link to="/offers">Offers</Link></li>
         <li><Link to="/menu">Menu</Link></li>
       </ul>
-      <div className="cart" onClick={toggleCart}>
-        <img src={CartIcon} alt='Cart' className="cart-icon" />
+      <div className="cart">
+        <button type="button" className="cart-toggle" onClick={toggleCart} aria-expanded={isCartOpen} aria-label={`Cart, ${cartItems.length} items`}>
+          <img src={CartIcon} alt="" className="cart-icon" />
+          <span className="cart-count">{cartItems.length}</span>
+        </button>
         {isCartOpen && (
           <div className="cart-content">
-            {/* Cart content goes here */}
+            {cartItems.length === 0 ? (
+              <p>Your cart is empty</p>
+            ) : (
+              <ul>
+                {cartItems.map((item, index) => (
+                  <li key={index}>{item.name} - ${item.price}</li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
       </div>

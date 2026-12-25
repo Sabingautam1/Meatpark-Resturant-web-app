@@ -45,4 +45,22 @@
     height: 70px; /* Adjust height as needed */
     margin-left: 10px; /* Adjust margin as needed */
   }
-  
+
+  .cart-toggle {
+    position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 22px;
+    padding: 2px 4px;
+    border-radius: 11px;
+    background-color: #a32020;
+    color: #fff;
+    font-size: 14px;
+  }

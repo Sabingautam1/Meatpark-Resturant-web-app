@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import "./menu.css";
 import ItemImage from '../Images/item.png';
 import ItemImage1 from '../Images/item2.png';
@@ -9,9 +9,8 @@ import MenuImage3 from '../Images/menu3.png';
 import MenuImage4 from '../Images/menu4.png';
 import MenuImage5 from '../Images/menu5.png';
 
-function Menu({ addToCart }) {
-  // State to store selected items in the cart
-  const [cartItems, setCartItems] = useState([]);
+function Menu({ cartItems, addToCart }) {
+  const total = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   return (
     <div className="menu-container">
@@ -116,6 +115,7 @@ function Menu({ addToCart }) {
             ))}
           </ul>
         )}
+        {cartItems.length > 0 && <p>Total: ${total.toFixed(2)}</p>}
       </div>
     </div>
   );

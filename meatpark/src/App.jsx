@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Navbar from './components/Navbar.jsx';
@@ -9,15 +9,21 @@ import Offers from './pages/Offers.jsx';
 import Menu from './pages/Menu.jsx';
 
 function App() {
+  const [cartItems, setCartItems] = useState([]);
+
+  const addToCart = (name, price) => {
+    setCartItems((items) => [...items, { name, price }]);
+  };
+
   return (
     <Router>
-      <Navbar />
+      <Navbar cartItems={cartItems} />
       <Routes>
-        <Route exact path="/" element={<Home />} />
+        <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/offers" element={<Offers />} />
-        <Route path="/menu" element={<Menu />} />
+        <Route path="/menu" element={<Menu cartItems={cartItems} addToCart={addToCart} />} />
       </Routes>
     </Router>
   );
